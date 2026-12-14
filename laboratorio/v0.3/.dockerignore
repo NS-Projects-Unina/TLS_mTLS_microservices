@@ -1,0 +1,7 @@
+.git
+results
+__pycache__
+*.key
+*.crt
+*.pcap
+*.pcapng

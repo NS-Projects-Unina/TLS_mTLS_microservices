@@ -1,0 +1,18 @@
+PASS | Same revoked certificate, no CRL check | expected=200 actual=200 | {"scenario": "mtls", "client_identity": "client", "message": "LAB_ONLY_DEMO_DATA"}
+PASS | Same revoked certificate, CRL check | expected=REVOKED actual=REVOKED | [SSL: SSLV3_ALERT_CERTIFICATE_REVOKED] ssl/tls alert certificate revoked (_ssl.c:2581)
+PASS | Unrevoked certificate, same CN | expected=200 actual=200 | {"scenario": "mtls", "client_identity": "client", "message": "LAB_ONLY_DEMO_DATA"}
+PASS | Unrevoked guest, application authorization | expected=403 actual=403 | {"scenario": "mtls", "client_identity": "guest", "message": "forbidden"}
+4/4 passed
+PASS | HTTP | expected=200 actual=200 | {"scenario": "http", "client_identity": null, "message": "LAB_ONLY_DEMO_DATA"}
+PASS | HTTPS trusted CA | expected=200 actual=200 | {"scenario": "https", "client_identity": null, "message": "LAB_ONLY_DEMO_DATA"}
+PASS | HTTPS unknown CA | expected=TLS_ERROR actual=TLS_ERROR | [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)
+PASS | mTLS without client certificate | expected=TLS_ERROR actual=TLS_ERROR | [SSL: TLSV13_ALERT_CERTIFICATE_REQUIRED] tlsv13 alert certificate required (_ssl.c:2581)
+PASS | mTLS foreign certificate | expected=TLS_ERROR actual=TLS_ERROR | [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:2581)
+PASS | mTLS trusted client | expected=200 actual=200 | {"scenario": "mtls", "client_identity": "client", "message": "LAB_ONLY_DEMO_DATA"}
+PASS | mTLS trusted but unauthorized guest | expected=403 actual=403 | {"scenario": "mtls", "client_identity": "guest", "message": "forbidden"}
+7/7 passed
+PASS | HTTPS wrong hostname | [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'wrong.lab.invalid'. (_ssl.c:1011)
+PASS | HTTPS TLS 1.2 only | [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1011)
+PASS | mTLS TLS 1.2 only | [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1011)
+PASS | mTLS expired certificate | [SSL: SSLV3_ALERT_CERTIFICATE_EXPIRED] ssl/tls alert certificate expired (_ssl.c:2581)
+4/4 passed

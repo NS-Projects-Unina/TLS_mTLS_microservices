@@ -1,0 +1,22 @@
+*.key
+*.crt
+*.csr
+*.srl
+*.keys.log
+*.crl.pem
+.env
+__pycache__/
+**/results/*
+!**/results/.gitkeep
+
+# Segreti TLS e file locali
+*.pem
+*.p12
+*.pfx
+*.keylog
+*.keys.log
+sslkeylog*
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db

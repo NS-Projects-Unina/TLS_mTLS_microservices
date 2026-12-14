@@ -1,0 +1,13 @@
+__pycache__/
+*.key
+*.crt
+*.csr
+*.srl
+*.pcap
+*.pcapng
+.env
+results/*
+!results/.gitkeep
+
+*.keys.log
+*.crl.pem

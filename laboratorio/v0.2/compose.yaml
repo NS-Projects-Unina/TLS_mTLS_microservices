@@ -1,0 +1,45 @@
+x-app: &app
+  image: securenet-lab:local
+  build: .
+  networks: [lab]
+services:
+  certs:
+    image: securenet-lab:local
+    build: .
+    network_mode: none
+    command: ["python", "generate_certs.py", "/server-certs", "/client-certs"]
+    volumes:
+      - server-certs:/server-certs
+      - client-certs:/client-certs
+  http-server:
+    <<: *app
+    command: ["python", "server.py", "http"]
+  https-server:
+    <<: *app
+    command: ["python", "server.py", "https"]
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    volumes:
+      - server-certs:/certs:ro
+  mtls-server:
+    <<: *app
+    command: ["python", "server.py", "mtls"]
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    volumes:
+      - server-certs:/certs:ro
+  client:
+    <<: *app
+    profiles: [tools]
+    command: ["python", "client.py"]
+    volumes:
+      - client-certs:/certs:ro
+      - ./results:/results
+networks:
+  lab:
+    internal: true
+volumes:
+  server-certs:
+  client-certs:
